@@ -1,0 +1,15 @@
+{
+  "name": "geometrie-cm2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Application web d'entraînement à la géométrie pour le CM2.",
+  "scripts": {
+    "test": "node tests/figures.mjs && node tests/depliage.mjs && node tests/lecons.mjs && node tests/tracer.mjs && node tests/gen.mjs && node tests/qcm.mjs",
+    "start": "npx --yes serve public",
+    "apercu": "node tools/bundle.mjs",
+    "test:navigateur": "python3 tests/e2e.py && python3 tests/e2e_train.py && python3 tests/e2e_classe.py && python3 tests/e2e_outils.py && python3 tests/e2e_tracer.py && python3 tests/e2e_ecrans.py && python3 tests/e2e_qcm.py",
+    "chiffrer": "node tools/chiffrer.mjs",
+    "verifier": "node tools/verifier.mjs"
+  },
+  "license": "UNLICENSED"
+}
