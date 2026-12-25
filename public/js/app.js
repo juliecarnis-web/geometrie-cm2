@@ -73,7 +73,8 @@ function bientot(r) { mount(null); setView(`<h1>${BIENTOT[r]}</h1><p class="lead
 // Démarrage direct depuis l'accueil « Je révise, je mémorise » (voir hub.js).
 function hubRoute(path) {
   const ctx = { setView, mount };
-  if (path === 'catalogue') { hubCatalogue(NOTIONS.filter((n) => n.pret)); return true; }
+  // Bonus proposés dans « Je révise, je mémorise » : le module « Déplier un solide », seul (adresse #solides).
+  if (path === 'catalogue') { hubCatalogue(NOTIONS.filter((n) => n.pret), [{ id: 'solides', titre: 'Manipuler les solides', texte: 'Je fais tourner un solide et je le déplie jusqu’à son patron.' }]); return true; }
   if (path === '' || path === 'accueil') { mount(null); setView(hubDoneHtml(), { title: 'Terminé' }); hubSend('fini'); return true; }
   const p = params(), id = p.get('n');
   if (!p.has('auto') || !byId[id]) return false;
@@ -93,6 +94,7 @@ function route() {
   else if (path === 'reviser') reviseSetup({ setView, mount }, { preset: params().get('n') });
   else if (path === 'entrainer') { if (params().get('outil') === 'deplier') depliage('S’entraîner', 'Fais glisser le dessin pour le tourner.', '#entrainer?n=0', '← Les exercices'); else if (params().get('outil') === 'tracer') tracage('S’entraîner', 'Regarde la construction étape par étape, puis refais-la sur ton cahier.', `#entrainer?n=${params().get('n') || '5'}`, '← Les exercices', params().get('n')); else trainSetup({ setView, mount }, { preset: params().get('n') }); }
   else if (path === 'classe') { if (params().get('outil') === 'deplier') depliage('En classe', 'Faites glisser le dessin pour le tourner.', '#classe?n=0', '← En classe'); else if (params().get('outil') === 'tracer') tracage('En classe', 'Déroulez la construction étape par étape au tableau.', '#classe', '← En classe', params().get('n')); else mountClasse({ setView, mount }, { preset: params().get('n') }); }
+  else if (path === 'solides') depliage('Manipuler les solides', 'Fais glisser le dessin pour le tourner, puis le curseur pour le déplier.', '#accueil', '← Accueil');
   else if (path === 'prof') mountProf({ setView, mount });
   else if (BIENTOT[path]) bientot(path);
   else home();
